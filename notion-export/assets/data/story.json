@@ -1,0 +1,466 @@
+[
+  {
+    "Objective": "Escape the observatory with an unedited log.",
+    "title": "The Last Order",
+    "setting": "PROLOGUE / LATE IN THE STORY | Nocturne observatory • night | 4–5 min",
+    "lines": [
+      [
+        "JORA",
+        "The record belongs here."
+      ],
+      [
+        "VERRIN",
+        "The record belongs to what happened."
+      ],
+      [
+        "JORA",
+        "If you take it, I can't protect you."
+      ],
+      [
+        "VERRIN",
+        "I know."
+      ],
+      [
+        "LIRA / RADIO",
+        "Dock three. I've left the light on."
+      ],
+      [
+        "VERRIN",
+        "Don't wait for me."
+      ]
+    ],
+    "sky": 1
+  },
+  {
+    "Objective": "Deliver three survey beacons to distant terraces.",
+    "title": "The Paper Glider",
+    "setting": "I / THE PROMISE | Sunstone lower terraces & launch yard | 5–7 min",
+    "lines": [
+      [
+        "CHILD",
+        "It keeps falling."
+      ],
+      [
+        "VERRIN",
+        "It's folded too tightly. See?"
+      ],
+      [
+        "JORA",
+        "Your report was supposed to be on my desk."
+      ],
+      [
+        "VERRIN",
+        "The southern beacon was dead. I went to see why."
+      ],
+      [
+        "JORA",
+        "Good. Next time take a spare battery. Here."
+      ],
+      [
+        "VERRIN",
+        "What's this?"
+      ],
+      [
+        "JORA",
+        "An old navigator's compass. It's yours until you find somewhere better to go."
+      ]
+    ],
+    "sky": 0
+  },
+  {
+    "Objective": "Escort an atlas convoy and restore the relay.",
+    "title": "Sunstone Pass",
+    "setting": "I / THE PROMISE | Sandstone relay corridor • orbital departure | 6–8 min",
+    "lines": [
+      [
+        "CAEL",
+        "Why is the southern relay written twice?"
+      ],
+      [
+        "VERRIN",
+        "One line is the old language. Five stations still speak it."
+      ],
+      [
+        "CAEL",
+        "You kept both alive?"
+      ],
+      [
+        "VERRIN",
+        "Until we move the last five."
+      ],
+      [
+        "LIRA / RADIO",
+        "Shuttle offline. Two aboard."
+      ],
+      [
+        "CAEL",
+        "Atlas goes first."
+      ],
+      [
+        "VERRIN",
+        "I can reach both. Keep the lane open."
+      ],
+      [
+        "JORA / RETURN",
+        "You brought the network back. Both of you."
+      ]
+    ],
+    "sky": 0
+  },
+  {
+    "Objective": "Calibrate three newly controlled relays.",
+    "title": "The New Map",
+    "setting": "I / THE PROMISE | Lumen Sky upper platforms | 5–6 min",
+    "lines": [
+      [
+        "JORA",
+        "Cael handles the new route assignments. Use his chart."
+      ],
+      [
+        "VERRIN",
+        "There's a branch missing."
+      ],
+      [
+        "CAEL",
+        "We're standardizing. It won't matter."
+      ],
+      [
+        "VERRIN",
+        "People are still using it."
+      ],
+      [
+        "JORA",
+        "Bring it to him. We need one chain of command."
+      ],
+      [
+        "VERRIN",
+        "All right. I'll mark the affected stations."
+      ]
+    ],
+    "sky": 1
+  },
+  {
+    "Objective": "Recover the exact signal received during a gate incident.",
+    "title": "Broken Relay",
+    "setting": "II / THE FRACTURE | Nocturne archive & debris belt | 7–9 min",
+    "lines": [
+      [
+        "CAEL",
+        "The relay's complete. Look at it."
+      ],
+      [
+        "VERRIN",
+        "That's from now."
+      ],
+      [
+        "CAEL",
+        "You were told to record the signal."
+      ],
+      [
+        "VERRIN",
+        "I did. At 02:14 it was still settling. Look at the time."
+      ],
+      [
+        "JORA",
+        "Not in front of the whole fleet."
+      ],
+      [
+        "VERRIN",
+        "Then where?"
+      ],
+      [
+        "JORA",
+        "I need the board to trust the gate."
+      ],
+      [
+        "VERRIN",
+        "So do I."
+      ]
+    ],
+    "sky": 1
+  },
+  {
+    "Objective": "Find the missing lower-terrace service crew.",
+    "title": "The Unmarked Dead",
+    "setting": "II / THE FRACTURE | Silent terraces • dusk | 7–8 min",
+    "lines": [
+      [
+        "LIRA",
+        "You thought it was us, didn't you?"
+      ],
+      [
+        "VERRIN",
+        "I thought someone was interfering with the gate."
+      ],
+      [
+        "LIRA",
+        "Someone was. Not the people down here."
+      ],
+      [
+        "VERRIN",
+        "Where did the workers go?"
+      ],
+      [
+        "LIRA",
+        "Read the evacuation ledger. The names are there."
+      ],
+      [
+        "VERRIN",
+        "Why aren't they in the fleet report?"
+      ],
+      [
+        "LIRA",
+        "Ask who wrote it."
+      ]
+    ],
+    "sky": 0
+  },
+  {
+    "Objective": "Trace three power routes and discover the original architecture.",
+    "title": "The Hollow Gate",
+    "setting": "II / THE FRACTURE | Ancient ring ruins • copper chamber | 8–10 min",
+    "lines": [
+      [
+        "VERRIN",
+        "It's not a weapon."
+      ],
+      [
+        "LIRA",
+        "No. It's a distribution map."
+      ],
+      [
+        "VERRIN",
+        "The city would've fallen."
+      ],
+      [
+        "LIRA",
+        "Maybe. What about the terraces?"
+      ],
+      [
+        "VERRIN",
+        "She signed it."
+      ],
+      [
+        "LIRA",
+        "You'll want to hear her say it."
+      ],
+      [
+        "VERRIN",
+        "I think I already have."
+      ]
+    ],
+    "sky": 2
+  },
+  {
+    "Objective": "Leave with the original record.",
+    "title": "The Price of Loyalty",
+    "setting": "III / THE DEPARTURE | Nocturne observatory • same night as prologue | 6–8 min",
+    "lines": [
+      [
+        "JORA",
+        "I read your first record. You were right about the time."
+      ],
+      [
+        "VERRIN",
+        "Then publish it."
+      ],
+      [
+        "JORA",
+        "Cael is responsible for every gate in the city. If the board removes him now, we lose the migration."
+      ],
+      [
+        "VERRIN",
+        "Give the board both records."
+      ],
+      [
+        "JORA",
+        "Stay. Take the upper deck. You won't answer to him."
+      ],
+      [
+        "VERRIN",
+        "What happens the next time?"
+      ],
+      [
+        "JORA",
+        "The record belongs here."
+      ],
+      [
+        "VERRIN",
+        "The record belongs to what happened."
+      ],
+      [
+        "JORA",
+        "If you take it, I can't protect you."
+      ],
+      [
+        "VERRIN",
+        "I know."
+      ]
+    ],
+    "sky": 1
+  },
+  {
+    "Objective": "Chart an unknown moon and make contact at its observatory.",
+    "title": "Beyond the Known Sky",
+    "setting": "III / THE DEPARTURE | Lumen crystal moon • deep space | 6–8 min",
+    "lines": [
+      [
+        "LIRA",
+        "Nobody's checking our flight plan."
+      ],
+      [
+        "VERRIN",
+        "I keep listening for the call."
+      ],
+      [
+        "LIRA",
+        "Turn it off."
+      ],
+      [
+        "ASTRONOMER / TRANSLATION",
+        "Three paths. One may close. Always leave the others open."
+      ],
+      [
+        "VERRIN",
+        "You built the gates?"
+      ],
+      [
+        "ASTRONOMER",
+        "We kept the roads. Many hands built them."
+      ],
+      [
+        "LIRA",
+        "Home signal. They're losing lift."
+      ],
+      [
+        "VERRIN",
+        "Put it on."
+      ]
+    ],
+    "sky": 2
+  },
+  {
+    "Objective": "Evacuate three groups and establish a safe route around the city.",
+    "title": "A City on Loan",
+    "setting": "IV / THE RETURN | Sunstone orbital city • evacuation underway | 8–10 min",
+    "lines": [
+      [
+        "JORA",
+        "Verrin. We need your ship."
+      ],
+      [
+        "VERRIN",
+        "How many people are still in the lower deck?"
+      ],
+      [
+        "JORA",
+        "We don't have a count."
+      ],
+      [
+        "CAEL",
+        "Get to the central regulator."
+      ],
+      [
+        "VERRIN",
+        "Send every ship to the three shelters first."
+      ],
+      [
+        "CAEL",
+        "There's no time."
+      ],
+      [
+        "LIRA",
+        "We've got a route. Look at the damn chart."
+      ],
+      [
+        "JORA",
+        "Cael. Open the shelters."
+      ]
+    ],
+    "sky": 0
+  },
+  {
+    "Objective": "Restore three independent routes without cutting the lower settlements.",
+    "title": "Three Roads",
+    "setting": "IV / THE RETURN | Hollow orbital gate • convergence | 10–12 min",
+    "lines": [
+      [
+        "CAEL",
+        "The outer deck has to go. We were told to cut it."
+      ],
+      [
+        "VERRIN",
+        "There are three roads. We can keep all of them open."
+      ],
+      [
+        "JORA / PUBLIC CHANNEL",
+        "I'm releasing both records. The emergency diversion was my order. The renewal was mine too."
+      ],
+      [
+        "CAEL",
+        "I'll hold the north station."
+      ],
+      [
+        "LIRA",
+        "I'll hold the south."
+      ],
+      [
+        "VERRIN",
+        "Stay there until I say it's stable."
+      ],
+      [
+        "LIRA",
+        "Readout?"
+      ],
+      [
+        "VERRIN",
+        "Final. We're clear."
+      ]
+    ],
+    "sky": 2
+  },
+  {
+    "Objective": "Complete one peaceful departure flight.",
+    "title": "The Open Horizon",
+    "setting": "EPILOGUE / THE CHOICE | Sunstone rebuilt terrace → unknown star | 4–5 min",
+    "lines": [
+      [
+        "JORA",
+        "I thought I was keeping the city together."
+      ],
+      [
+        "VERRIN",
+        "I know."
+      ],
+      [
+        "JORA",
+        "I would like you back."
+      ],
+      [
+        "VERRIN",
+        "I won't come back to work for you."
+      ],
+      [
+        "JORA",
+        "Where will you go?"
+      ],
+      [
+        "VERRIN",
+        "I haven't decided."
+      ],
+      [
+        "CHILD",
+        "Look. It flies now."
+      ],
+      [
+        "LIRA",
+        "He's got a chart full of blank spots."
+      ],
+      [
+        "VERRIN",
+        "Let's start with one."
+      ]
+    ],
+    "sky": 0
+  }
+]

@@ -1,0 +1,376 @@
+﻿Orbital Frontier (The Hollow Gate): Complete 0%-to-100% Closed-Loop Production Blueprint Using Stitch MCP and Companion MCP Servers
+Building Orbital Frontier (The Hollow Gate) from 0% to 100% inside an automated, Model Context Protocol (MCP)–driven loop requires matching Google Stitch MCP to what it handles natively while pairing it with 3D and game-engine MCP servers to close the production gap. Google Stitch is an AI-native UI/UX design canvas and code-handoff platform built for web and mobile interfaces, producing DESIGN.md visual token contracts, high-resolution screen mockups, semantic HTML/Tailwind exports, and validated React or React Native component trees. It does not directly sculpt 3D meshes, author spatial shaders, simulate orbital mechanics, or manipulate Godot or Unity scene hierarchies. Consequently, a complete zero-to-release game loop assigns Google Stitch MCP (https://stitch.googleapis.com/mcp) and its baton-passing stitch-loop workflow to 100% of visual identity tokens, HUDs, dual-thumb mobile layouts, narrative briefing cards, hangar/module screens, and iteration coordination, while routing 3D asset fabrication through Blender MCP, scene assembly and live playtesting through Godot 4 MCP (or Unity MCP), and UI/WebGL verification through Chrome DevTools MCP.
+This production blueprint delivers the end-to-end architecture, phased 0%-to-100% baton loop, complete step-by-step asset manifest, five-chapter modular environment kits, verified arcade gravity-slingshot physics, fault-tolerant event state machine, and target engine integration strategy for Orbital Frontier. Every 3D asset, modular environment piece, shader rule, and UI overlay is budgeted to stay inside a strict mobile and browser performance envelope—80,900 active triangles and 31 batched/instanced draw calls during the peak Sunstone Pass boss showdown—leaving substantial headroom beneath the <100 draw-call WebGL target and typical <250–500 mobile 60 FPS ceilings.
+1. Multi-MCP Architecture and Scope Boundaries
+Manual design-to-engine handoffs break down during rapid iteration: modifying a HUD gauge, portrait frame, or environmental prop forces repeated exports, manual re-imports, and re-explaining visual changes to coding agents. Connecting an MCP-compatible coding agent (such as Claude Code, Google Antigravity, Cursor, or Codex) to four specialized MCP servers collapses those transfers into a single hub-and-spoke repository loop. In this topology, the coding agent acts as the central orchestrator reading and writing shared baton state (.stitch/DESIGN.md, .stitch/GAME_CONSTITUTION.md, and .stitch/next-prompt.md) while issuing bidirectional tool calls across Google Stitch MCP (HUD, menus, and design tokens), Blender MCP (3D kits, texture atlases, and viewport renders), Godot 4 MCP (live scene trees, physics scripts, shaders, and playtesting), and Chrome DevTools MCP (visual audits and WebGL performance traces).
+Official Google Stitch MCP Setup, Capabilities, and Skills
+According to developer documentation and technical walkthroughs, Google introduced Stitch in May 2025 as a Google Labs experiment and rebuilt it in March 2026 into an AI-native infinite design canvas with a design agent, interactive prototypes, voice critiques, DESIGN.md token interchange, and a hosted remote MCP server at https://stitch.googleapis.com/mcp. Connecting a coding agent uses one of two authentication paths:
+1. API Key Authentication (Recommended for solo workflows and fast iteration): Generate a key at stitch.withgoogle.com under Profile → Stitch settings → API key → Create key. Register the remote server globally in Claude Code with one command (ensuring no trailing whitespace or newline on the pasted key, which causes header errors):
+claude mcp add --transport http stitch --scope user https://stitch.googleapis.com/mcp \
+ --header "X-Goog-Api-Key: YOUR_STITCH_API_KEY"
+Confirm live tool discovery with claude mcp get stitch or /mcp inside an active session. In Google Antigravity, add the endpoint and API key through Agent Panel → MCP Servers → Manage MCP Servers → Raw Config.
+2. Google Cloud OAuth Authentication (Recommended for teams and local preview servers): Authenticate via gcloud auth login, configure the project (gcloud config set project YOUR_PROJECT_ID and gcloud auth application-default set-quota-project YOUR_PROJECT_ID), enable the MCP service (gcloud beta services mcp enable stitch.googleapis.com), and run npx @_davideast/stitch-mcp init. This path unlocks local terminal previews (npx @_davideast/stitch-mcp serve -p YOUR_PROJECT_ID) to review generated game screens in a browser.
+Once authenticated, the official Stitch MCP surface exposes project, screen, asset, and design-system tools: create_project/project_create, list_projects, get_project/project_get, list_screens/canvas_list, generate_screen_from_text, get_screen, edit_screens, generate_variants, upload_design_md, create_design_system_from_design_md, and authenticated file downloads (file_get on /mcp/v2 or download_file on /mcp/v1). Community proxies such as Kargatharaakash/stitch-mcp additionally wrap design-context extraction (extract_design_context, fetch_screen_code, fetch_screen_image) for Cursor and Claude Desktop.
+On top of the raw MCP server, Google Labs' open-source google-labs-code/stitch-skills repository (installed via npx plugins add google-labs-code/stitch-skills or selectively via npx skills add google-labs-code/stitch-skills) packages ready-made workflows into three plugin packs. The stitch-design pack handles screen generation, edits, variants, static HTML snapshots, uploads, and DESIGN.md extraction or application (stitch::generate-design, stitch::manage-design-system, stitch::code-to-design, stitch::extract-design-md, stitch::extract-static-html, stitch::upload-to-stitch). The stitch-build pack supplies stitch::react-components—a strictly gated four-phase pipeline enforcing MCP retrieval, visual PNG audit, Tailwind token extraction into resources/style-guide.json, modular typed Readonly [Name]Props components, custom hooks, decoupled src/data/mockData.ts, and npm run validate AST plus tsc --noEmit verification—alongside stitch::react-native, remotion (walkthrough videos), shadcn-ui, and react-vite-dashboard. The stitch-utilities pack adds design-md (generating two-layer DESIGN.md files following the draft spec Google open-sourced in April 2026: exact YAML tokens at the top, Markdown usage rationale below, validated with npx @google/design.md lint), enhance-prompt, site-md, taste-design, and stitch-loop.
+Developers should distinguish carefully between two separate Google Labs offerings that share the "Stitch Loop" name. The stitch-loop skill in google-labs-code/stitch-skills is an open-source, immediately usable baton-passing protocol where each agent run reads .stitch/next-prompt.md, generates and integrates one screen, updates .stitch/SITE.md and .stitch/metadata.json, and writes the next baton file. By contrast, Stitch Loop, announced on the Google Labs blog on November 18, 2026 (currently gated via waitlist, with priority for Google AI Ultra users), is a cloud-hosted long-running product agent that monitors shipped codebases and live telemetry, opening human-reviewed pull requests for latency, accessibility, custom product KPIs, and security (pairing Gemini 4 Carbon with Google DeepMind's CodeMender). This blueprint uses the open-source stitch-loop baton protocol for 0%–95% production and layers Google Labs' hosted Stitch Loop onto the 95%–100% post-release optimization phase.
+Companion MCP Servers and Exact Production Scope Boundaries
+Production Domain
+	Primary MCP Server
+	Setup & Transport Summary
+	Exact Deliverables Owned in Orbital Frontier
+	UI, HUD, Tokens & Loop State
+	Google Stitch MCP (stitch.googleapis.com/mcp) + stitch-skills
+	Hosted HTTP (X-Goog-Api-Key or OAuth); no local server required
+	.stitch/DESIGN.md visual tokens, dual-thumb mobile HUD overlay, mid-mission tactical alert badges, character comms portrait frames, hangar module swapper, chapter map, pause/checkpoint & local high-score screens
+	3D Assets, Modular Kits & Atlases
+	Blender MCP (ahujasid/mcp-for-blender)
+	uvx mcp-for-blender + Blender Add-on socket server inside Blender (Blender 3.0+, Python 3.10+, uv)
+	Programmatic bpy generation and cleanup of hero ship, 9 module attachments, enemies/bosses, 5-chapter modular environment kits, shared texture atlas baking, GLB export, multi-angle/wireframe viewport inspection, optional Poly Haven/Poly Pizza/Meshy/Tripo sourcing
+	3D Scene Tree, Physics, Shaders & Playtest
+	Godot 4 MCP (beckett-godot-mcp, yanhuifair/Godot-MCP, or alexmeckes/godot-mcp) — or Unity MCP (CoplayDev/unity-mcp)
+	Godot: Zero-sidecar EditorPlugin HTTP on port 8770 (beckett) or npx @yanhuifair/godot-mcp (387 tools, live undo stack). Unity: FastMCP Python hub + C# UPM package (50 tools, 10 groups)
+	.tscn level assembly, GDScript flight/gravity physics, custom cel-ramp .gdshader files, MultiMeshInstance3D instancing, boss attack patterns, mission state machine, live input injection, frame-stepping, headless test runs
+	UI Rendering & WebGL Telemetry Audit
+	Chrome DevTools MCP (ChromeDevTools/chrome-devtools-mcp)
+	npx -y chrome-devtools-mcp@latest (stdio, free, no API key)
+	Side-by-side visual screenshot audit of Stitch HTML vs. integrated UI, mobile viewport & CPU/network throttling, WebGL2 console stack-trace verification, frame-time performance traces, heap snapshots
+	2. The 0%-to-100% Closed-Loop Production Pipeline
+Driving a full 3D game from an empty directory to an offline release without visual or architectural drift requires extending the stitch-loop baton pattern into a repository-wide Game Build Loop. Rather than tracking only static web pages in .stitch/SITE.md, the workspace maintains four persistent coordination files that every agent iteration reads at startup and updates before completing its turn:
+   * .stitch/DESIGN.md: The canonical contract for Orbital Frontier's color palettes (sandstone amber, slate steel, storm violet, crystal emerald, cyan gravity arcs, crimson hazards), typography, corner radii, and HUD spacing, checked via npx @google/design.md lint.
+   * .stitch/GAME_CONSTITUTION.md (adapted from SITE.md): Tracks the five-chapter roadmap, asset completion checklist, modular environment inventory, physics targets, and phase verification gates.
+   * .stitc[span_83](start_span)[span_83](end_span)[span_88](start_span)[span_88](end_span)h/metadata.json: Persists the Stitch projectId, deviceType (MOBILE or DESKTOP), screen IDs, canvas positions, and Last Sync Time ISO timestamps so agents synchronize cleanly instead of duplicating screens.
+   * .stitch/next-prompt.md (The Baton): A YAML-fronted task file specifying the exact next slice (target_domain: stitch_ui, blender_asset, godot_scene, or qa_gate), copied Section 6 design-system notes from DESIGN.md, and mandatory exit checks.
+Every loop iteration runs an invariant six-step relay modeled on stitch-loop and stitch::react-components:
+   1. Read .stitch/next-prompt.md, .stitch/GAME_CONSTITUTION.md, and .stitch/DESIGN.md.
+   2. Discover active MCP tool namespaces (li[span_85](start_span)[span_85](end_span)[span_90](start_span)[span_90](end_span)st_tools, godot_help, or search_tools).
+   3. Execute the targeted domain slice through Stitch MCP, Blender MCP, or Godot MCP.
+   4. Visually and programmatically verify the output (Stitch PNG screenshot audit, Blender multi-angle/wireframe viewport capture, Godot headless parse/run check, or Chrome DevTools screenshot).
+   5. Mark the completed deliverable [x] in .stitch/GAME_CONSTITUTION.md and refresh .stitch/metadata.json.
+   6. Rewrite .stitch/next-prompt.md with the next backlog task—pausing for human review at major phase boundaries or chaining iterations automatically via CI/CD triggers or agent dispatchers.
+Phased 0%-to-100% Milestone and Verification Gate Roadmap
+Progress Stage
+	Milestone Scope
+	Active MCP Loop
+	Concrete Deliverables
+	Mandatory Exit Gate (Must Pass Before Advancing)
+	0%–15%
+	Foundation, Token Lock & Graybox Physics
+	Stitch MCP + Godot MCP
+	Create Stitch project; lock .stitch/DESIGN.md (via design-md + taste-design); scaffold Godot 4 Mobile renderer project; build graybox ship, dual-thumb controls, pure centripetal moon gravity arc, and predictive spline.
+	npx @google/design.md lint passes; headless Godot physics check confirms b = 22 m yields 57.7° bend / +40.0% boost and b = 44 m exits cleanly at 60.0 m/s without stalling.
+	15%–40%
+	Sunstone Pass Vertical Slice (Ch. 1)
+	Stitch MCP + Blender MCP + Godot MCP
+	Build complete 3–5 minute Sunstone Pass mission: canyon chase, escort dogfight, live civilian shuttle rescue split, failed gate + moon slingshot/canyon bypass, Gate Guardian ring-breaker boss, beacon reveal, and first-pass Stitch HUD.
+	Full mission playable start-to-beacon; automated event tests pass all four fault-tolerance scenarios (shuttle lost, canyon bypass taken, boss defeated early, app force-quit checkpoint restore).
+	40%–65%
+	Modular 3D Assets & 5-Chapter Environment Kits
+	Blender MCP + Godot MCP
+	Run bpy batch pipeline to author stylized retro-faceted ships, 9 visual ship module swaps, all 5 chapter bosses/guardians, and 5 modular environment kits; pack shared texture atlases; export .glb into Godot with cel-ramp shaders and LODs.
+	Every asset passes Blender multi-angle and wireframe inspection; Sunstone Pass peak showdown measures ≤85,000 triangles and ≤50 draw calls; zero uncompressed VRAM textures.
+	65%–85%
+	Full 5-Chapter Campaign & Handling Progression
+	Godot MCP + Stitch MCP
+	Assemble The Broken Relay, The Hollow Gate, The Last Order, and Beyond the Known Sky; wire salvage rewards, 3-slot handling modules (Hull, Engines, Energy Core), branching dialogue flags, and 5-second motion-comic transitions.
+	All 5 chapters complete end-to-end via Godot MCP live/headless runner; every chapter implements the five-beat mission rule; equipping each module measurably alters flight telemetry.
+	85%–100%
+	Stitch UI Polish, Profiling & Offline Release
+	Stitch MCP + Chrome DevTools MCP + Godot MCP (+ hosted Stitch Loop post-ship)
+	Finalize all Stitch UI screens (hangar, briefings, portraits, compass codex, settings, local high scores); run Chrome DevTools visual/perf audits; profile real Android/iOS hardware (Perfetto / Xcode Instruments); enable ETC2/ASTC & debug symbols; package offline builds.
+	Zero console or script errors; steady 60 FPS (≤16.7 ms frame time) on lowest target mobile device; atomic offline save survives interrupted writes; 3-life and local high-score persistence verified.
+	3. Complete Step-by-Step Asset Manifest and Render Budgets
+Orbital Frontier's unified art direction—blending ancient sandstone ruins, luminous celestial skies, gothic floating spires, and retro-faceted hand-painted spacecraft—is both visually cohesive and naturally optimized for mobile and WebGL hardware. Faceted low-to-mid-poly silhouettes paired with shared hand-painted texture atlases and a custom banded cel-lighting shader avoid expensive micro-normal maps and real-time global illumination, allowing the peak Sunstone Pass boss showdown to fit within a strict real-time geometry and draw-call budget.
+Because draw-call preparation—switching shaders, binding textures, and sending commands across the CPU–GPU bus—becomes a CPU bottleneck on mobile phones and browsers long before GPU triangle capacity saturates, every Blender MCP asset obeys three fabrication standards: hero and boss ships receive dedicated UV sheets compressed to ETC2/ASTC at export; repeated escorts, drones, asteroids, and rings share one material and render via MultiMeshInstance3D (Godot) or InstancedMesh (Three.js), collapsing 6 fighters into 1 draw call and 24 rings/debris meshes into 2 draw calls; and any optional AI-generated 3D meshes sourced through Blender MCP's Meshy, Tripo, Hyper3D Rodin, or Hunyuan3D integrations are always run through a bpy decimation and atlas-packing pass before .glb export, because raw generated meshes carry separate baked materials that trigger one draw call per prop.
+A. Hero Starfighter and Handling-Altering Module Parts
+Verrin's white-and-crimson delta starfighter is budgeted at 4,500 triangles maximum (2 draw calls: opaque hull atlas plus emissive thruster/canopy shader). Built in Blender MCP with three modular socket empties (Socket_Hull, Socket_Engines, Socket_Core), even the heaviest cross-archetype module loadout (2,400 + 800 + 750 + 550) stays strictly at 4,500 triangles, visibly swapping 3D hardware in both the Stitch-styled Hangar preview and live combat:
+Asset / Module Slot
+	Archetype Variant
+	Visual 3D Silhouette & Material Cue (Blender MCP)
+	Target Tri Allocation
+	Gameplay Function Coupled to Visuals
+	Base Airframe
+	Verrin's Delta Chassis
+	Faceted cream-white fuselage, crimson wing stripes, dark tinted cockpit canopy, dorsal spine mount.
+	2,400 tris
+	High-contrast nose cone maintains heading clarity at 65°–80° top-down or chase angles.
+	Hull Slot
+	Light Carbon Frame (Agile)
+	Swept, notched wingtips with exposed matte charcoal carbon ribbing; narrower physical wing span.
+	+600 tris
+	Smaller collision hitbox and quicker bank recovery; thinner shield visual aura.
+	Hull Slot
+	Reinforced Canyon Plating (Heavy)
+	Bolted sandstone-ochre composite brow plates and beveled leading-edge bumper guards.
+	+800 tris
+	Emits orange kinetic sparks on debris scrapes without losing forward momentum.
+	Hull Slot
+	Flux-Lined Chassis (Tactical)
+	Thin glowing cyan conduit rails inlaid along wing edges that pulse brightly during near-misses.
+	+700 tris
+	Visibly flashes cyan on bullet/debris graze to signal instant boost recharge.
+	Engine Slot
+	Slingshot Vector Thrusters (Agile)
+	Articulated twin-petal gimbal nozzle with elongated cyan-gold exhaust plume.
+	+700 tris
+	Nozzles flare wide upon moon gravity-arc exit to telegraph +52.4% burst velocity.
+	Engine Slot
+	High-Torque Burners (Heavy)
+	Twin squared industrial box-thrusters with heavy intake cowls and dense amber-white flame.
+	+750 tris
+	Fires counter-thrust side vents when resisting gravity pull to break orbit early.
+	Engine Slot
+	Decoupled Drift Nozzles (Tactical)
+	Four corner-mounted micro-RCS thruster pods flanking the main bell.
+	+750 tris
+	Emits visible lateral RCS puffs while holding sideways drift around bosses.
+	Energy Core Slot
+	Rapid-Cycle Capacitor (Agile)
+	Exposed dual copper-coil spine fins with rapid ticking amber vents.
+	+450 tris
+	Vent shutters cycle rapidly in sync with high-cadence twin pulse cannons.
+	Energy Core Slot
+	Overcharge Core (Heavy)
+	Heavy glowing prism reactor bulge behind canopy with pulsing violet-gold arcs.
+	+550 tris
+	Charges a luminous nose rail halo before firing 89.9° gravity-curved bolts.
+	Energy Core Slot
+	Resonance Core (Tactical)
+	Ring-shaped brass-and-cyan gyroscopic housing echoing the copper compass emblem.
+	+500 tris
+	Spins faster when passing through energy rings, venting weapon heat and repairing shields.
+	B. Enemies, Allies, and Chapter Bosses Manifest
+Triangle figures for Chapter 1 units match the verified Sunstone Pass showdown budget; Chapters 2–5 boss and unit figures are recommended engineering targets scaled proportionally to stay beneath the same mobile frame ceiling:
+Asset Name
+	Chapter(s)
+	Target Tri Budget & Instancing
+	Visual Silhouette & Combat Readability Rule
+	Blender MCP Build Pipeline
+	Red-Wing Escort Fighter
+	Ch. 1, 3, 4
+	1,800 tris (MultiMesh, 1 DC for 6+ units)
+	Forward-swept crimson dart silhouette contrasting cleanly against Verrin's white delta wings.
+	bpy mirror-modeled faceted hull + shared faction crimson-slate atlas.
+	Unidentified Convoy Freighter
+	Ch. 1
+	3,600 tris (1 DC)
+	Heavy boxy hull carrying warm cargo canisters with wide, slow banking arcs.
+	Modular container array merged into single static-subpart mesh.
+	Damaged Civilian Shuttle
+	Ch. 1
+	2,400 tris (1 DC)
+	Blunt utilitarian pale-teal transport trailing dark smoke and pulsing an emerald distress beacon.
+	Asymmetric damaged panel mesh + dedicated RescueShield dome node.
+	Gate Guardian Warship (Boss 1)
+	Ch. 1
+	14,000 tris (3 DC: hull, turrets, hex shield)
+	Broad armored frigate wedged across the circular stone gate inside a reactive golden hexagonal barrier.
+	bpy turret meshes on pivot empties + custom shader hex dome.
+	Saboteur Drone & Stealth Carrier (Boss 2)
+	Ch. 2
+	Drone: 650 tris (instanced); Carrier: 9,500 tris (2 DC)
+	Jagged insectoid drones (crimson eye glow) latching onto relay; flat stealth-black wedge carrier behind anomaly.
+	Procedural bpy drone + dissolve cloaking shader on carrier.
+	Jora's Gothic Dreadnought (Boss 3)
+	Ch. 3
+	22,000 tris (4 DC: superstructure, cannons, clamps, core)
+	Flying cathedral-citadel fusion: lancet stained-glass windows, crimson beam prows, and 4 destructible outer clamps.
+	Reuses gothic spire modular kit pieces merged onto capital hull frame.
+	Order Blockade Cruisers & Lira's Fighter
+	Ch. 4, 5
+	Cruiser: 11,000 tris (instanced x4); Lira: 3,800 tris (1 DC)
+	Cruisers form interlocking steel walls with sweeping searchlights; Lira's dark twin-tail fighter contrasts with Verrin's white craft.
+	Shared Order capital-ship atlas; Lira uses distinct cyan twin-trail VFX.
+	Wayfinder Crystal Guardian (Boss 5)
+	Ch. 5
+	12,500 tris (2 DC: inscribed rings, crystal core)
+	Three nested rotating obsidian rings engraved with compass runes orbiting a faceted emerald-teal prism cluster.
+	bpy torus-ring array with procedural rune strip + additive crystal shader.
+	C. Characters, Portrait Frames, and Recurring Story Motifs
+To preserve visual-first storyboard restraint (minimal dialogue, composed silhouettes, and zero costly 3D lip-sync cutscenes), all five main characters appear during missions as 512×512 stylized 2D portrait sprites framed inside Stitch MCP comms cards, complemented by 5-second layered parallax motion-comic beats between chapters. Each cast member receives three distinct portrait states: Verrin (masked visor intact, cracked visor revealing eyes, unmasked resolute), Jora (warm amber mentor, cold distant council silhouette, conflicted witness), Cael (confident engineer, accusatory commander, retreating tactician), Lira (wary rival, steady wingman, frontier explorer), and the Alien Astronomer (cloaked observer with glowing optical lenses, lowered star-astrolabe, awakened Wayfinder stance).
+Three recurring physical motifs carry the narrative arc across gameplay and UI without exposition. First, the Copper Compass exists both as a 280-triangle animated cockpit console prop (hinged lid with a glowing crescent-and-three-lines dial) and as an interactive Stitch MCP Codex widget that pulses toward uncharted constellations in Chapters 3–5. Second, the Broken Stone Ring serves as a monumental reusable landmark across Chapter 1 (dry canyon relic), Chapter 3 (shifting siphon battlefield), and Chapter 5 (ancient Wayfinder counterpart). Third, the Paper Glider (32-triangle faceted prop) anchors the opening and closing motion-comic panels and unlocks as a diegetic cockpit dashboard charm whenever the player rescues the Chapter 1 civilian shuttle.
+D. Gameplay-Critical VFX, Shaders, and Stitch MCP UI Screens
+Every combat and orbital rule relies on immediate visual signposting rather than tutorial paragraphs:
+   * Auto-Bending Gravity Well Shader (gravity_well.gdshader): Translucent concentric cyan rings rendered on a flat disc/hemisphere mesh around moons and anomalies. Radial UV scrolling accelerates upon entering the 56 m gravity well and shifts from cyan to bright gold-white during the periapsis boost window.
+   * Predictive Aim Spline & Trajectory Ribbon (Trail3D / procedural ribbon): Tapered glowing ribbon trailing Verrin's wingtips and engine that shifts from warm gold (cruise) to electric cyan (active orbital curve) to white-gold (exit boost). Ahead of the nose, a 15-point dotted predictive spline bends in real time inside gravity wells and tints crimson if projected within 1.5 m of a planetary collision core.
+   * Energy Rings & Hexagonal Shield Shatter: Floating torus meshes (256–400 tris each, batched across 24 rings and debris instances for 2 total draw calls) with scrolling emissive stripes. Flying through a ring discharges an arc into the Gate Guardian's hexagonal barrier, which dissolves via a Fresnel + hex-grid fracture shader.
+   * Stitch MCP UI Screen Inventory (Generated sequentially via stitch-loop baton): Five core screens cover the entire UX surface: hud-combat (mobile 16:9 translucent layout with bottom-left floating steering pad, bottom-right BOOST and FIRE thumb buttons, top-left chapter tag + collapsible comms portrait, top-center 5-node mission beat tracker, top-right score, 3 hull-life chevrons, and boost bar), hud-tactical-alert (non-blocking diegetic dual-vector badges for live slow-motion splits such as RESCUE SHUTTLE vs. PURSUE CONVOY), hangar-loadout (3-slot Hull/Engines/Energy Core swapper visualizing qualitative handling curves and salvage balance), campaign-map (five-chapter orbital sector chart tracking branching intel and compass resonance), and mission-summary / pause-checkpoint (offline local high-score breakdown and instant checkpoint resume).
+4. Modular Environmental Kits and Chapter-by-Chapter World Deconstruction
+Environmental architecture in Orbital Frontier visually narrates the vertical class divide—dry sandstone canyons below, rain-slicked industrial siphons in the middle tier, and gilded gothic spires above—without relying on lengthy cutscenes. Each chapter environment is built from a compact Blender MCP modular kit (10–15 reusable pieces snapped to a 4-meter grid), merged into static spatial corridor chunks on shared texture atlases, and paired with simple OccluderInstance3D proxy volumes (essential because Godot's Mobile renderer omits a hardware depth prepass, making explicit occlusion culling a primary draw-call saver).
+Across all five chapters, lighting and color follow a strict three-tier readability hierarchy: low-contrast background sky domes (15%–35% value range) keep distant ringed giants and clouds atmospheric without hiding bullets; mid-saturation playable terrain uses a three-band stylized cel-lighting ramp with sky-sourced ambient bounce so shadow sides never crush to flat black; and high-contrast emissive accents reserve electric cyan strictly for gravity wells and boosts, gold for energy rings and beacons, emerald for rescue targets, and crimson exclusively for hostile fire and lethal hazards.
+Master Environmental Parts Specification Across All Five Chapters
+Chapter & Emotional Color Temperature
+	Reusable Modular Kit Parts (Blender MCP)
+	Hero Landmarks & Interactive Spatial Parts
+	Skybox & Lighting Setup (1 Directional Light + Sky Ambient)
+	Sightline & Batching Strategy
+	Ch. 1: Sunstone Pass Warm Amber & Sandstone (Golden warmth, early optimism)
+	1. Straight/curved canyon cliff walls (4 variants) 2. Broken sandstone viaduct arches (3 spans) 3. Weathered column pillars & rubble piles 4. Hanging crimson-ochre banners (vertex-wind animated) 5. Floating rock debris chunks (instanced)
+	• Cratered Moon (R = 12 m, cyan gravity arc R_well = 56 m) offset before the gate • Circular Ancient Stone Gate (36 m diameter) with lockable crimson fault barrier • Right-hand Canyon Bypass Gorge (always open fallback) • Distant Floating Gothic Citadel (LOD2 vista silhouette)
+	Warm peach-gold horizon blending into violet-indigo zenith beneath a teal-ringed gas giant. Key light: warm golden sun (35° elevation) casting crisp banded shadows across canyon floor.
+	Merge static cliff and arch chunks per 200 m corridor sector onto one 2048×2048 sandstone atlas (4 draw calls total).
+	Ch. 2: The Broken Relay Slate Blue & Sterile Steel (Institutional coldness, creeping distrust)
+	1. Curved modular station ring segments (intact/damaged) 2. Solar truss arrays & communications dish struts 3. Exposed conduit spines (drone latch sockets) 4. Faceted iron-nickel asteroids (5 shapes, instanced) 5. Navigation beacon buoys
+	• Moving Orbital Relay Station (rotating central spire traveling along a spline) • Drifting Micro-Gravity Anomaly (black-core cyan vortex orbiting the station for curved-fire blind-side clears) • Damaged Signal Dish (interactive stabilization zone)
+	Deep steel-blue orbital twilight bisected by a pale ringed planet and subtle starfield parallax. Key light: cool white-blue starlight with crisp metallic rim highlights.
+	Build station ring from 12 instanced sectors parented to a single PathFollow3D root; batch asteroids in one MultiMeshInstance3D.
+	Ch. 3: The Hollow Gate Storm Violet & Fiery Gold (Betrayal climax, ideological collision)
+	1. Colossal fractured stone-ring segments (6 drifting arc blocks acting as dynamic beam cover) 2. Industrial iron siphon chains (scrolling emissive gold shader) 3. Cathedral buttress spires & flying arches 4. Crackling energy pylon conduits
+	• Shifting Monolith Ring Arena (segments slowly orbit and shift radius on timer) • Reversing Hollow Gate Vortex (central gravity well alternates inward pull and outward push) • Jora's Gothic Dreadnought anchored inside the gate throat with 4 destructible clamp pylons
+	Storm-bruised violet cloud deck lit from beneath by a roaring golden vortex; dark gothic spires framing the perimeter. Key light: low-angle amber bounce light.
+	Dynamic monolith cover blocks share one stone-and-iron atlas; vortex uses a single radial UV-scrolled mesh rather than heavy overdraw particles.
+	Ch. 4: The Last Order Cold Indigo to Sunrise Gold (Breaking free, quiet dignity)
+	1. Underside industrial steel gantries & rain-slicked girders 2. Armored cruiser hull walls & dorsal shield domes 3. Lower canyon trench arches & bridge decks 4. Sweeping searchlight cones (unlit Fresnel alpha meshes) 5. Closing laser-grid gate bars
+	• Dual-Altitude Gauntlet Split: Low canyon trench (tight obstacles + hidden salvage) vs. high flak corridor • Twin Orbiting Moons enabling chained figure-eight slingshots past cruisers • Outer Airspace Laser Barrier
+	Transitions smoothly along mission distance: opens in cold rain-streaked indigo under the floating spires and breaks into warm sunrise gold past the outer ring.
+	Instance cruisers along corridor flanks; render searchlights with lightweight unlit Fresnel cones instead of mobile-unfriendly volumetric fog.
+	Ch. 5: Beyond the Known Sky Obsidian & Bioluminescent Emerald/Teal (Awe, endless frontier)
+	1. Translucent faceted obsidian-and-teal crystal spires (5 clusters, instanced) 2. Carved Wayfinder obsidian-sandstone monolith arches 3. Floating bioluminescent spore fields (CPUParticles3D) 4. Hollowed crystal observatory floor rings
+	• Living Crystal Moon Terrain (emissive veins ripple sequentially under the ship's flight path) • Wayfinder Guardian Arena (expanding concentric harmonic rings) • Colossal Interstellar Star-Gate carved with the crescent-and-three-lines compass emblem
+	Deep obsidian uncharted space illuminated by emerald-and-gold constellation nebulae and twin unfamiliar moons. Key light: soft emerald rim light plus warm compass-gold core glow.
+	Share one vertex-color-tinted Fresnel shader across all instanced crystal clusters; drive terrain ripples via a single player-position shader uniform (zero extra draw calls).
+	5. Core Gameplay Structure, Verified Gravity Physics, and Handling Progression
+Orbital Frontier pairs immediate mobile arcade responsiveness with optional orbital mastery. The left thumb steers and banks Verrin's starfighter through canyons and arenas; the right thumb splits between Tap/Hold Fire (rapid pulse cannons or charged gravity-curved bolts) and Tap/Hold Boost (kinetic dodge burst, drift decouple, and gravity-arc exit trigger). Entering a moon's cyan gravity arc bends the ship's trajectory automatically so newcomers immediately feel orbital pull, while timing a boost release near periapsis rewards mastery with speed shortcuts and attack angles—keeping gravity assist an optional skill rather than a mandatory puzzle.
+Verified Arcade Centripetal Gravity-Slingshot and Curved-Weapon Math
+Standard inverse-square radial gravity creates two sharp usability failures in fast 3D arcade combat: deep flybys pull players into unforgiving crashes, and climbing out of the gravity well bleeds away kinetic energy—in numerical testing of a naive radial model, a close pass at b = 20 m dropped exit speed by 27.4% (43.6 m/s from a 60.0 m/s cruise) even after an exit boost fired. To guarantee crisp, stall-proof handling, Orbital Frontier adopts a softened pure-centripetal gravity projection inside well radius R_well = 56 m (for a moon of radius R_planet = 12 m, cruise speed v0 = 60 m/s, gravitational strength 38,000, and softening length s = 8 m):
+w(r) = 3t^2 - 2t^3, \quad t = \operatorname{clamp}\!\left(\frac{R_{\text{well}} - r}{0.25\,R_{\text{well}}},\, 0,\, 1\right) \vec{g}(r) = -\frac{w(r)\,\mu_{\text{grav}}(1 - \rho_{\text{engine}})}{r^2 + s^2}\,\hat{r}, \qquad \vec{a}_{\perp} = \vec{g} - (\vec{g}\cdot\hat{v})\,\hat{v}
+Projecting the smoothstep-ramped pull strictly perpendicular to the velocity unit vector curves the craft cleanly while preserving exact cruise speed, eliminating accidental gravity-well stalls. A soft outward repulsion cushion within r < R_planet + 5 m prevents cheap grazing deaths while retaining a real collision core at r ≤ R_planet + 1.5 m. Releasing Boost past periapsis (radial velocity positive after bending ≥18°) applies a proximity-weighted Oberth exit burst:
+v_{\text{exit}} = v_0\left(1 + B_{\text{base}} + B_{\text{prox}}\cdot\operatorname{clamp}\!\left(1 - \frac{r_{\min} - (R_{\text{planet}} + 4)}{R_{\text{well}} - (R_{\text{planet}} + 4)},\, 0,\, 1\right)\right)
+These simulation runs demonstrate how the physics tuning balances accessibility with high-skill expression. Skimming the outer well (b = 44–50 m) bends flight smoothly by 2.8°–14.5° with 30.7–37.8 m of clearance and zero speed loss, allowing cautious players to bypass tight orbits safely. Committing to the 14 m-wide inner skill corridor (b = 22–36 m) produces 25.6°–57.7° of redirection and +31.8% to +40.0% burst speed (79.1–84.0 m/s), while only flying straight toward the moon core (b ≤ 18 m, 1.48 m clearance) causes impact. Reusing the exact same centripetal model for 115 m/s projectiles lets the Overcharge Core bend heavy rail shots 89.9° around a moon or gravity anomaly to strike shielded enemy weak points from behind.
+Five-Beat Campaign Structure Mapped Across All Five Chapters
+Every chapter follows the invariant five-beat mission structure—Opening Goal → Disruption → Live In-Gameplay Choice (No Menu Pause) → Signature Showdown → Narrative Payoff—integrating character arcs directly into arcade action:
+Chapter
+	1. Opening Goal
+	2. Mid-Mission Disruption
+	3. Live In-Gameplay Choice
+	4. Signature Showdown Mechanics
+	5. Narrative Shift (What Verrin Learns)
+	Ch. 1: Sunstone Pass (3–5 min)
+	Fly through sandstone ruins to intercept an unidentified convoy.
+	Crippled civilian shuttle enters corridor under missile fire; Cael orders Verrin to ignore it.
+	Rescue Shuttle (spend boost/time to shield shuttle & shoot missiles) vs. Pursue Convoy (stay on target).
+	Gate fails → take moon slingshot or canyon bypass → Gate Guardian: chain energy rings to shatter hex barrier, weave sweeping beam fans.
+	Rescued pilot supplies encrypted logs contradicting the Order's story; Verrin questions orders.
+	Ch. 2: The Broken Relay
+	Escort and defend a rotating orbital relay crossing an asteroid belt.
+	Incomplete navigation signal blinds station turrets as saboteur drones latch onto the spine.
+	Stabilize Signal Dish (hold position under fire) vs. Hunt Stealth Carrier behind drifting anomaly.
+	Sabotage Swarm: curve shots around the moving relay using the drifting anomaly; destroying carrier early skips remaining drone waves.
+	Cael publicly blames Verrin despite incomplete-signal evidence; Jora refuses to defend him.
+	Ch. 3: The Hollow Gate
+	Race toward the Hollow Gate to warn lower canyon settlements.
+	Jora's gothic dreadnought anchors inside the vortex, activating rotating stone-ring defenses.
+	Target Outer Siphon Clamps (non-lethal disarm) vs. Assault Weapon Batteries directly.
+	Shifting Arena: duck behind orbiting monolith blocks during main beam sweeps; ride reversing vortex pull to flank dreadnought.
+	Jora refuses to stand down even as the siphon fractures—cementing the personal break.
+	Ch. 4: The Last Order
+	Launch Verrin's restored fighter alongside Lira from the locked-down hangar bay.
+	Order cruisers form interlocking flak walls and closing laser grids across upper airspace.
+	Low Canyon Trench (tight obstacles, bonus salvage) vs. High Flak Corridor (twin-moon slingshot speedrun).
+	Blockade Gauntlet: sync with Lira drawing searchlights; chain figure-eight moon slingshots to thread the closing laser barrier.
+	Verrin escapes on his own terms—neither seeking revenge nor granting Jora absolution.
+	Ch. 5: Beyond the Known Sky
+	Cross the Hollow Gate into an uncharted constellation with Lira.
+	Copper compass activates autonomously, awakening an obsidian-crystal Wayfinder Guardian.
+	Compass Resonance Orbit (match harmonic rings non-lethally) vs. Break Outer Prisms with gunfire.
+	Harmonic Orbit Encounter: weave expanding concentric shockwaves and chain orbits to align the compass crest with the ancient gate.
+	Compass is revealed as an ancient Wayfinder key predating the city; uncharted star-lanes open.
+	Handling-Driven Ship Progression Parameters
+Salvage earned from mission clears, rescues, and alternate routes unlocks modules that physically alter ship handling rather than padding RPG stats:
+Slot
+	Module Archetypes
+	Key Physics Parameter Shifts
+	Tactical Playstyle Unlocked
+	Hull
+	Light Carbon Frame / Canyon Plating / Flux-Lined Chassis
+	Hitbox radius (0.82x / 1.10x / 1.00x); debris scrape drag (1.0 / 0.15 / 0.8); near-miss graze radius (0 m / 0 m / 4.5 m → +18% boost).
+	Tight bullet-weaving vs. aggressive canyon-trench scraping vs. high-risk near-miss boost loops.
+	Engines
+	Slingshot Vector / High-Torque Burners / Decoupled Drift
+	Gravity resist ρ (-0.15 / +0.40 / +0.05); exit boost gain at b = 28 m (+52.4% / +19.8% / +37.2%); lateral drift retention (0.15 / 0.10 / 0.88).
+	Deep orbital whip speedruns vs. straight-line brawler control vs. sideways strafe-orbiting bosses.
+	Energy Core
+	Rapid-Cycle / Overcharge Core / Resonance Core
+	Fire cadence (1.45x / 0.55x / 1.0x); projectile gravity-bend multiplier (1.2x → 17.6° / 3.5x → 89.9° / 2.0x → 34.6°); ring-pass shield repair (0% / 0% / +12%).
+	High-tempo dogfighting vs. curved railguns bypassing frontal shields vs. self-sustaining ring-runner builds.
+	6. Fault-Tolerant Event Handling, Checkpoint, and Offline Persistence Architecture
+An offline arcade campaign combining live, non-menu branching events with 3-life checkpoints must guard every transition against progression soft-locks. Each chapter executes on a deterministic Finite State & Fallback Machine serialized as a lightweight JSON snapshot at every phase boundary (Opening → Disruption → Choice_Resolved → Boss_Entry → Clear):
+{
+ "schema_version": 1,
+ "campaign_slot": "local_offline_01",
+ "active_chapter": "ch01_sunstone_pass",
+ "checkpoint_id": "SP_04_GATE_FAILED",
+ "lives_remaining": 3,
+ "player_loadout": { "hull": "flux_chassis", "engines": "slingshot_vector", "core": "overcharge" },
+ "salvage_bank": 420,
+ "one_shot_flags": ["EV_CONVOY_SPOTTED", "EV_SHUTTLE_DISTRESS", "EV_GATE_COLLAPSE"],
+ "persistent_choices": {
+   "ch01_shuttle_outcome": "rescued",
+   "ch02_relay_priority": "unplayed",
+   "ch03_dreadnought_method": "unplayed"
+ },
+ "active_route_flags": { "moon_slingshot_arc": true, "canyon_bypass_open": true },
+ "local_high_scores": { "ch01_sunstone_pass": 33750 }
+}
+
+One-Shot Guards, Graceful Fallbacks, and Atomic Offline Saves
+Failure / Edge-Case Scenario
+	Deterministic Engine Guard & Fallback Behavior
+	Player Experience Guarantee
+	Player loses a life after a mid-mission event
+	one_shot_flags blocks already-resolved distress calls or gate collapses from re-firing; respawns at the nearest 30–45 s checkpoint_id with lives_remaining - 1.
+	Never forces a full-level restart or replays an already-resolved story choice.
+	Civilian shuttle is destroyed mid-rescue
+	Writes ch01_shuttle_outcome = "lost", plays a 2-second non-blocking comms reaction, and leaves the main Gate/Beacon waypoint active.
+	No forced game-over screen; later dialogue adapts cleanly without breaking pacing.
+	Gravity gate closes or player skips slingshot
+	Firing EV_GATE_COLLAPSE simultaneously enables moon_slingshot_arc = true and unlocks the wider canyon_bypass_open = true corridor.
+	Orbital slingshot remains an optional shortcut and score multiplier—never a progress wall.
+	High-skill player defeats a boss in Phase 1
+	Boss HP reaching 0 emits boss_defeated_early, cancels queued Phase 2/3 attack timers, clears active enemy projectiles, and immediately unlocks the exit beacon.
+	Rewards burst-damage builds without leaving phase-wait timers hung.
+	App backgrounded, paused, or closed mid-save
+	Pair Godot 4's local JSON save serialization with standard atomic file I/O (write to a temporary file, flush and verify JSON syntax, rotate previous save to backup, then atomically rename into place).
+	Prevents partial-write save corruption on sudden mobile OS termination; relaunching restores the exact checkpoint, choices, lives, and local high scores offline.
+	7. Target Engine Evaluation, Stitch UI Integration, and Performance Engineering
+Choosing the target game engine determines how directly Stitch MCP's web-native outputs (DESIGN.md, HTML/Tailwind, React components) map into runtime UI and how reliably the finished build holds 60 FPS offline across Android, iOS, and desktop hardware.
+Target Engine Comparison for a Stitch MCP Closed-Loop Workflow
+Evaluation Dimension
+	Godot 4.x (Recommended Primary: Native Mobile/Desktop)
+	Three.js + React/Vite + Capacitor (Fastest Zero-Translation Stitch Loop)
+	Unity 6 URP + UI Toolkit (Enterprise / Console Scale)
+	MCP Ecosystem Maturity
+	Broad open-source agent tooling: beckett-godot-mcp (zero-sidecar GDScript plugin, undo-safe, reflection ClassDB), yanhuifair/Godot-MCP (387 tools, live runtime frame-step & input injection), and alexmeckes/godot-mcp (99 tools + 11 shader presets).
+	Native TypeScript + Vite file workflow paired directly with Chrome DevTools MCP for live browser inspection, console stack traces, and performance traces.
+	Mature CoplayDev unity-mcp v10.0.0 (50 tools across 10 toggleable groups, FastMCP Python hub + C# Editor plugin, Unity 2021.3–6.x LTS).
+	Stitch MCP UI Integration Path
+	Hybrid token sync: Parse .stitch/DESIGN.md YAML tokens and style-guide.json via build script/MCP into native Godot .tres Themes and Control scenes (zero embedded-browser overhead, full Android/iOS support). (WebView plugins such as godot_wry currently support Windows/macOS/Linux X11 only with mobile planned and render strictly on top; Mako UI remains in alpha).
+	1:1 native fit: stitch::react-components generates validated React + Tailwind HUD and menu overlays directly over the full-screen Three.js canvas with hot reload and AST validation.
+	Moderate friction: UI Toolkit uses UXML/USS—a subset of CSS missing z-index, CSS Grid, and keyframe animations; community converters like html2uuitk strip JS. Full HTML/CSS requires a commercial runtime such as Loom.
+	3D Stylized Rendering & Mobile Performance
+	Dedicated Mobile Vulkan/Metal single-pass renderer tuned for tile-based mobile GPUs (Adreno, Mali, Apple GPU); cheap on-tile MSAA; native ETC2/ASTC VRAM compression.
+	WebGPU is an emerging 2026 upgrade for browser compute shaders, but lacks universal device support and requires a WebGL2 fallback. Strict <100 draw-call ceiling via InstancedMesh and geometry merging.
+	Production-proven URP + SRP Batcher minimizes draw calls across shared stylized shaders.
+	Offline Mobile Packaging & Save System
+	Native Android APK/AAB (with native Android debug symbols since Godot 4.5) and iOS IPA; local offline JSON persistence.
+	Wrapped into native offline Android/iOS packages via Capacitor (as demonstrated by shipped Three.js + Vite + Capacitor 3D Android titles).
+	Native Android/iOS exports with C# file I/O; larger runtime footprint and engine licensing overhead.
+	Best Fit Verdict
+	Strongest primary choice for shipping a native offline 60 FPS mobile & desktop action game with rapid GDScript iteration and no C# compile pauses.
+	Best choice for rapid playable web/mobile prototyping where 100% of Stitch React UI drops in with zero translation.
+	Recommended primarily if the team already standardizes on C#/Unity or requires Unity-specific middleware.
+	Godot 4 Renderer Selection and Real-Workload Performance Trade-offs
+Locking the renderer on Day 1 prevents costly shader rewrites later, because shaders written for RenderingDevice backends (Forward+ and Mobile) are not directly portable to the OpenGL Compatibility renderer. No standardized independent benchmark compares identical stylized space-combat workloads across Godot, Unity, and Three.js; however, an independent developer benchmark of a real Godot 4.6.2 strategy game (Zetbit Arena, measured at 1920×1080 with V-Sync off on a desktop Radeon RX 7700 XT) clearly highlights the scaling boundaries across Godot's three rendering paths.
+Because desktop benchmarks reflect desktop GPU throughput rather than phone memory bandwidth, thermal limits, or tile-based GPU behavior, final performance budgets must always be verified on target Android and iOS handsets. Selecting Godot's Mobile renderer (rendering/renderer/rendering_method = "mobi[span_176](start_span)[span_176](end_span)[span_180](start_span)[span_180](end_span)le", or using rendering/renderer/rendering_method.mobile if pairing with a separate desktop export) for native builds—and keeping Compatibility solely for WebGL exports—establishes five concrete shader and export rules:
+   1. Cross-Renderer Cel-Ramp Spatial Shader: Author one shared .gdshader overriding Godot's light() function to quantize clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION through a nearest-filtered 1D GradientTexture1D ramp, setting WorldEnvironment Ambient Light Source to Sky so shadowed surfaces pick up atmospheric color instead of crushing to black. This custom light() approach runs cleanly with consistent lighting bands across Forward+, Mobile, and Compatibility.
+   2. Strict Dynamic Light Budget: Because Mobile and Compatibility use a UBO lighting model limited to 1 directional light and 8 omni/spot lights per object, never attach dynamic lights to pulse bolts, explosions, or rings. Convey combat glow through unlit emissive materials and lightweight additive meshes.
+   3. Mandatory VRAM Compression Reimport: Enable ETC2/ASTC texture compression in Project Settings, then delete .godot/imported (or click Fix Imports in the Export dialog) so Godot actually reimports textures compressed—toggling the setting alone leaves uncompressed textures in the exported package.
+   4. Compatibility-Mode Particle and Depth Guards: When maintaining a secondary WebGL/Compatibility export, use CPUParticles3D instead of GPUParticles3D (which silently fail to render on mobile Compatibility without logging an error) and wrap any depth-buffer math in #if CURRENT_RENDERER == RENDERER_COMPATIBILITY to account for OpenGL's -1..1 NDC Z depth versus Vulkan's 0..1.
+   5. Frame Cap, Anti-Aliasing, and Real-Device Profiling: Cap frame rate with Engine.max_fps = 60 to prevent thermal throttling, enable physics/common/physics_interpolation = true for smooth motion on high-refresh displays, halve directional shadow atlas size from 4096 to 2048 to cut shadow VRAM in half, use tile-friendly 2x MSAA or lightweight FXAA (estimated around 0.2 ms overhead in Godot mobile tuning guides) rather than TAA, and profile exported builds on physical hardware via Perfetto / Android GPU Inspector (Android) and Xcode Instruments (iOS).
+Automated Stitch-to-Godot Token Synchronization
+To keep Stitch MCP's design loop continuously linked to Godot 4 without manual UI re-styling, run a lightweight token bridge (scripts/sync_stitch_tokens.py) at the close of every Stitch UI baton iteration:
+   1. Generate or revise a target screen (hud-combat, hangar-loadout) via stitch:generate_screen_from_text or stitch:edit_screens, fetch its HTML and high-resolution PNG via stitch:file_get (or download_file on V1), and visually audit the screenshot.
+   2. Regenerate and validate .stitch/DESIGN.md via design-md and npx @google/design.md lint so YAML design tokens remain synchronized.
+   3. Execute sync_stitch_tokens.py to compile the YAML tokens (colors, typography, corner radii, spacing) into a native Godot res://ui/orbital_frontier_theme.tres Theme resource and StyleBoxFlat styles, then invoke Godot MCP to refresh the live scene tree and capture a viewport screenshot for visual comparison against the Stitch design.
+Through this closed multi-MCP baton loop, every change to a color token, HUD layout, modular ship attachment, sandstone ruin, or gravity-well constant propagates deterministically across design, 3D fabrication, scene assembly, and playtest verification—carrying Orbital Frontier coherently from 0% graybox to 100% offline release.
+Works cited
+1. Google Stitch and Claude Code: MCP Setup and DESIGN.md - Taku, https://taku.ai/blog/google-stitch-claude-code 2. Google's Stitch MCP setup - Stitch - Design with AI, https://stitch.withgoogle.com/docs/mcp/setup/ 3. google-labs-code/stitch-skills: A library of Agent Skills designed to, https://github.com/google-labs-code/stitch-skills 4. yanhuifair/Godot-MCP - GitHub, https://github.com/yanhuifair/Godot-MCP 5. stitch-loop | Claude Skills & Agent Skills Library, https://mcpservers.org/agent-skills/google-labs-code/stitch-loop 6. MCP for Unity - GitHub Pages, https://coplaydev.github.io/unity-mcp/ 7. GitHub - ahujasid/mcp-for-blender: Community plugin to control, https://github.com/ahujasid/mcp-for-blender 8. Chrome DevTools MCP: Let Your AI Coding Agent Debug in a Real, https://dev.to/arshtechpro/chrome-devtools-mcp-let-your-ai-coding-agent-debug-in-a-real-browser-37p1 9. How many draw calls for mobile? Targets and fixes - Vi3W, https://vi3w.in/guides/draw-calls-mobile 10. Draw Calls: The Silent Killer | Three.js Roadmap, https://threejsroadmap.com/blog/draw-calls-the-silent-killer 11. How to Connect Google Stitch to Coding Agents via MCP | MindStudio, https://www.mindstudio.ai/blog/google-stitch-mcp-coding-agents 12. GitHub - beckettlab/beckett-godot-mcp: Zero-sidecar MCP server, https://github.com/beckettlab/beckett-godot-mcp 13. How Google Stitch + Claude Code's MCP integration changed the, https://medium.com/devsecops-ai/how-google-stitch-claude-codes-mcp-integration-changed-the-way-i-build-products-63ecb8ed7f5a 14. Google Stitch MCP Server, https://mcpservers.org/servers/kargatharaakash/stitch-mcp 15. SKILL.md - Stitch to React Components - GitHub, https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/react-components/SKILL.md 16. Kargatharaakash/stitch-mcp: Universal MCP Server for ... - GitHub, https://github.com/Kargatharaakash/stitch-mcp 17. Stitch Skills MCP Server: Tools & Setup Guide - TypingMind, https://www.typingmind.com/mcp/stitch-skills 18. Stitch React Components Skill: Stitch Designs to React | UiChemy, https://uichemy.com/design-skills/stitch-react-components/ 19. Stitch Loop Skill: Autonomous Multi-Page Site Builds - UiChemy, https://uichemy.com/design-skills/stitch-loop/ 20. Introducing Stitch Loop: A new way to build and evolve products, https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-loop/ 21. stitch-loop, an agent skill from google-labs-code/stitch-skills - Deska, https://deska.dev/skills/google-labs-code/stitch-skills/stitch-loop 22. alexmeckes/godot-mcp - GitHub, https://github.com/alexmeckes/godot-mcp 23. React:components | SkillsCursor, https://www.skillscursor.com/skills/google-labs-code-stitch-skills-react-components 24. GitHub - rackrot/godot-mcp: Godot 4.7 editor plugin that serves the, https://github.com/voidrot/godot-mcp 25. Godot Toon Shader: Free Cel Shading (CC0, Godot 4.8), https://godotlearning.com/shaders/toon-shader 26. Godot 4 Mobile Optimization: Android & iOS Performance Guide, https://gtstu.com/godot-4-optimize-android-ios/ 27. Stylized Lightning VFX for Godot 4 by TinyLanternDev - Itch.io, https://tinylanterndev.itch.io/stylized-lightning-vfx 28. Godot 4 Rendering Backends: A Technical Comparison, https://slicker.me/godot/renderers.html 29. Forward+ vs Mobile vs Compatibility in a Real Godot Game - YouTube, https://www.youtube.com/watch?v=KmfuNpc9cfc 30. Mastering Godot 4.3 Rendering Pipelines: Mobile vs Forward+, https://mithilagames.com/news/godot-4-optimization-mobile-desktop.html

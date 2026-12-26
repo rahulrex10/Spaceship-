@@ -1,0 +1,17 @@
+.dart_tool/
+.flutter-plugins*
+build/
+.idea/
+*.iml
+*.blend1
+__pycache__/
+
+node_modules/
+web/engine.js
+mobile/app/src/main/assets/game/
+
+mobile/app/build/
+mobile/build/
+mobile/.kotlin/
+
+game/dist/

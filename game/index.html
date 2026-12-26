@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070b1d">
+<title>Orbital Frontier 3D — Shattered Orbit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="world"></canvas>
+  <div id="scanlines"></div>
+  <div id="dmgVignette"></div>
+  <div id="loading"><div class="loadInner"><div class="loadLogo">ORBITAL FRONTIER <span>3D</span></div><div class="loadBar"><i id="loadFill"></i></div><div id="loadText">ASSEMBLING THE FLEET…</div></div></div>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hidden">
+    <div id="topLeft">
+      <div id="missionTag">MISSION 01</div>
+      <div id="objTitle">Objective</div>
+      <div id="objText">—</div>
+      <div id="objSub"></div>
+    </div>
+    <div id="topRight">
+      <canvas id="radar" width="132" height="132"></canvas>
+      <div id="scoreBox">
+        <div id="creditsText">◈ 0</div>
+        <div id="scoreText">SCORE 0</div>
+        <div id="comboText"></div>
+      </div>
+    </div>
+    <div id="bossWrap" class="hidden">
+      <div id="bossName">WARDEN</div>
+      <div class="barWrap bossBar"><i id="bossBarFill"></i><b class="tick" style="left:25%"></b><b class="tick" style="left:50%"></b><b class="tick" style="left:75%"></b></div>
+    </div>
+    <div id="targetWrap" class="hidden">
+      <div id="targetName">Enemy</div>
+      <div class="barWrap miniBar"><i id="targetBarFill"></i></div>
+    </div>
+    <div id="bottomLeft">
+      <div id="heroName">VERRIN <span>◆ SCOUT PILOT</span></div>
+      <div class="barRow"><label>HULL</label><div class="barWrap hpBar"><i id="hpBarFill"></i><b class="ghost" id="hpGhost"></b></div><span id="hpText">100</span></div>
+      <div class="barRow"><label>ENERGY</label><div class="barWrap enBar"><i id="enBarFill"></i></div><span id="enText">100</span></div>
+      <div class="barRow"><label>HEAT</label><div class="barWrap heatBar" id="heatWrap"><i id="heatBarFill"></i></div><span id="heatText"></span></div>
+      <div id="dashRow"><span class="pipLabel">DASH</span><div id="dashPips"></div><span class="pipLabel" id="heavyLabel">PULSE</span><div id="heavyPips"></div></div>
+    </div>
+    <div id="bottomRight">
+      <div id="weaponName">MK-7 BLASTER</div>
+      <div id="weaponHint">LMB FIRE · RMB AIM · F PULSE</div>
+    </div>
+    <div id="crosshair"><i class="ch t"></i><i class="ch b"></i><i class="ch l"></i><i class="ch r"></i><i class="ch dot"></i></div>
+    <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
+    <div id="lockReticle"><span class="lrShape"></span><span class="lrDist"></span></div>
+    <div id="objArrowWrap"><div id="objArrow">◆</div><div id="objDist"></div></div>
+    <div id="dmgLayer"></div>
+    <div id="banner" class="hidden"><div id="bannerTitle">MISSION START</div><div id="bannerSub"></div></div>
+    <div id="radioBox" class="hidden">
+      <div id="radioPortrait">V</div>
+      <div id="radioBody"><div id="radioName">VERRIN</div><div id="radioText"></div></div>
+    </div>
+    <div id="prompt"></div>
+    <button id="btnPauseTouch" data-btn="pauseBtn">❚❚</button>
+  </div>
+
+  <!-- touch controls -->
+  <div id="touchUI" class="hidden">
+    <div id="stickBase"><div id="stickKnob"></div></div>
+    <div id="touchBtns">
+      <button class="tbtn small" data-btn="lock">LOCK</button>
+      <button class="tbtn small" data-btn="melee">MELEE</button>
+      <button class="tbtn small" data-btn="heavy">PULSE</button>
+      <button class="tbtn aim" data-btn="aim">AIM</button>
+      <button class="tbtn" data-btn="jump">JUMP</button>
+      <button class="tbtn dash" data-btn="dash">DASH</button>
+      <button class="tbtn fire" data-btn="fire">FIRE</button>
+    </div>
+  </div>
+
+  <!-- ================= cutscene ================= -->
+  <div id="cutscene" class="hidden">
+    <div class="csBar top"></div><div class="csBar bot"></div>
+    <div id="csBox">
+      <div id="csPortrait">V</div>
+      <div id="csMain"><div id="csName">VERRIN</div><div id="csText"></div><div id="csPips"></div><div id="csHint">CLICK / ENTER ▸</div></div>
+    </div>
+    <button id="btnSkipCut">SKIP ▸▸</button>
+  </div>
+
+  <!-- ================= title ================= -->
+  <div id="titleScreen" class="screen hidden">
+    <div class="titleTop">
+      <div class="logoKicker">A THIRD-PERSON ACTION CAMPAIGN · LOW-POLY 3D · EST. 2009 ENERGY</div>
+      <h1 class="logo">ORBITAL<br>FRONTIER <span>3D</span></h1>
+      <div class="logoSub">— SHATTERED ORBIT —</div>
+      <div class="titleMeta"><span id="titleProgress">MISSION 1 OF 12</span><span id="titleCredits">◈ 0 CREDITS</span></div>
+    </div>
+    <nav class="menuList">
+      <button class="menuBtn primary" id="btnContinue"><b>▶</b><span id="continueLabel">NEW GAME</span><small>Start the campaign</small></button>
+      <button class="menuBtn" id="btnMissions"><b>◆</b>MISSION SELECT<small>12 operations · Sunstone / Nocturne / Lumen Sky</small></button>
+      <button class="menuBtn" id="btnShop"><b>⬢</b>HANGAR UPGRADES<small>Spend salvage credits on Verrin's gear</small></button>
+      <button class="menuBtn" id="btnSettings"><b>⚙</b>SETTINGS<small>Camera · sound · PS2 mode</small></button>
+      <button class="menuBtn" id="btnHelp"><b>?</b>HOW TO PLAY<small>Controls for keyboard, gamepad &amp; touch</small></button>
+    </nav>
+    <div class="titleFoot">HEADPHONES RECOMMENDED · PROGRESS SAVES LOCALLY · <span id="saveNote">NEW PILOT RECORD</span></div>
+  </div>
+
+  <!-- ================= mission select ================= -->
+  <div id="missionScreen" class="screen panelScreen hidden">
+    <div class="panelHead"><h2>MISSION SELECT</h2><button class="backBtn" id="btnMissionBack">◂ BACK</button></div>
+    <div id="missionGrid"></div>
+  </div>
+
+  <!-- ================= briefing ================= -->
+  <div id="briefScreen" class="screen panelScreen hidden">
+    <div class="panelHead"><h2 id="briefKicker">MISSION 01</h2><button class="backBtn" id="btnBriefBack">◂ BACK</button></div>
+    <div class="briefCard">
+      <h3 id="briefTitle">The Last Order</h3>
+      <div id="briefDistrict">NOCTURNE — Archive terraces • night</div>
+      <p id="briefText"></p>
+      <div id="briefMeta"></div>
+      <button class="menuBtn primary wide" id="btnStartMission"><b>▶</b>START MISSION<small>Cutscene · then your controls, pilot</small></button>
+    </div>
+  </div>
+
+  <!-- ================= shop ================= -->
+  <div id="shopScreen" class="screen panelScreen hidden">
+    <div class="panelHead"><h2>HANGAR — UPGRADES</h2><div class="shopRight"><span id="shopCredits">◈ 0</span><button class="backBtn" id="btnShopBack">◂ BACK</button></div></div>
+    <p class="panelNote">Earn credits from KOs, smashed crates and mission ranks. Every upgrade is permanent.</p>
+    <div id="shopGrid"></div>
+  </div>
+
+  <!-- ================= settings ================= -->
+  <div id="settingsPanel" class="screen panelScreen hidden">
+    <div class="panelHead"><h2>SETTINGS</h2><button class="backBtn" id="btnSettingsBack">◂ BACK</button></div>
+    <div class="setList">
+      <div class="setRow"><label>Master volume</label><input type="range" id="setVolume" min="0" max="100" value="80"><span id="volVal">80</span></div>
+      <div class="setRow"><label>Music volume</label><input type="range" id="setMusic" min="0" max="100" value="50"><span id="musicVal">50</span></div>
+      <div class="setRow"><label>Camera sensitivity</label><input type="range" id="setSens" min="40" max="220" value="100"><span id="sensVal">1.0</span></div>
+      <div class="setRow toggleRow"><label>Invert camera Y</label><button class="toggle" id="setInvert">OFF</button></div>
+      <div class="setRow toggleRow"><label>Screen shake</label><button class="toggle on" id="setShake">ON</button></div>
+      <div class="setRow toggleRow"><label>Shadows</label><button class="toggle on" id="setShadows">ON</button></div>
+      <div class="setRow toggleRow"><label>HDR Bloom + speed blur</label><button class="toggle on" id="setBloom">ON</button></div>
+      <div class="setRow toggleRow"><label>Filmic color grade</label><button class="toggle on" id="setGrade">ON</button></div>
+      <div class="setRow toggleRow"><label>PS2 MODE <small>(soft textures, chunky pixels)</small></label><button class="toggle" id="setPs2">OFF</button></div>
+      <div class="setRow toggleRow"><label>CRT scanlines</label><button class="toggle on" id="setScan">ON</button></div>
+    </div>
+    <div id="saveDanger"><button class="dangerBtn" id="btnWipeSave">ERASE PILOT RECORD</button></div>
+  </div>
+
+  <!-- ================= help ================= -->
+  <div id="helpScreen" class="screen panelScreen hidden">
+    <div class="panelHead"><h2>HOW TO PLAY</h2><button class="backBtn" id="btnHelpBack">◂ BACK</button></div>
+    <div class="helpGrid">
+      <div class="helpCol"><h4>KEYBOARD + MOUSE</h4>
+        <div><b>W A S D</b> Move rel. to camera</div><div><b>MOUSE</b> Camera (click to lock)</div>
+        <div><b>LMB</b> Fire blaster · <b>RMB</b> Aim</div><div><b>SPACE ×2</b> Jump → jetpack boost</div>
+        <div><b>SHIFT</b> Dash (invincible frames)</div><div><b>Q / TAB / MMB</b> Lock-on toggle</div>
+        <div><b>E</b> Melee strike · <b>F hold/release</b> Pulse cannon</div>
+        <div><b>ESC / P</b> Pause</div></div>
+      <div class="helpCol"><h4>COMBAT TIPS</h4>
+        <div>◆ Lock-on keeps the reticle glued — shots home in.</div>
+        <div>◆ Aim for glowing cores (walkers/brutes): <b>2× damage</b>.</div>
+        <div>◆ Dash <i>through</i> enemy fire — you're untouchable mid-dash.</div>
+        <div>◆ Red barrels explode. Crates drop loot. Don't stand close.</div>
+        <div>◆ Heat maxed? Vent for a second or switch to pulse/melee.</div></div>
+      <div class="helpCol"><h4>TOUCH &amp; GAMEPAD</h4>
+        <div>Left stick moves · drag right side to look.</div>
+        <div>On-screen buttons: FIRE / AIM / JUMP / DASH / MELEE / PULSE / LOCK.</div>
+        <div>Gamepad: sticks move/look, RT fire, LT aim, A jump, B dash, X melee, Y pulse, LB lock, Start pause.</div></div>
+    </div>
+  </div>
+
+  <!-- ================= pause ================= -->
+  <div id="pauseMenu" class="screen hidden">
+    <div class="pauseCard">
+      <h2>PAUSED</h2>
+      <div id="pauseMission">MISSION 01</div>
+      <button class="menuBtn primary" id="btnResume"><b>▶</b>RESUME</button>
+      <button class="menuBtn" id="btnRestart"><b>↺</b>RESTART MISSION</button>
+      <button class="menuBtn" id="btnPauseSettings"><b>⚙</b>SETTINGS</button>
+      <button class="menuBtn" id="btnQuitTitle"><b>✕</b>ABANDON TO TITLE</button>
+    </div>
+  </div>
+
+  <!-- ================= death / results ================= -->
+  <div id="deadScreen" class="screen hidden">
+    <div class="pauseCard">
+      <h2 class="deathTitle">VERRIN DOWN</h2>
+      <p id="deathText">Signal lost… suit auto-recovery engaged.</p>
+      <button class="menuBtn primary" id="btnRespawn"><b>▶</b>RESPAWN AT CHECKPOINT</button>
+      <button class="menuBtn" id="btnDeadQuit"><b>✕</b>ABANDON MISSION</button>
+    </div>
+  </div>
+  <div id="resultScreen" class="screen hidden">
+    <div class="pauseCard resultCard">
+      <div id="resKicker">MISSION COMPLETE</div>
+      <h2 id="resTitleText">The Last Order</h2>
+      <div id="resRank">S</div>
+      <div id="resStats"></div>
+      <div id="resCredits">+0 CREDITS</div>
+      <button class="menuBtn primary" id="btnNextMission"><b>▶</b>NEXT MISSION</button>
+      <button class="menuBtn" id="btnReplay"><b>↺</b>REPLAY</button>
+      <button class="menuBtn" id="btnResTitle"><b>◆</b>BACK TO TITLE</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+</div>
+<script type="module" src="bundle.js"></script>
+</body>
+</html>
